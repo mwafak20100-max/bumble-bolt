@@ -496,8 +496,8 @@ const LEVELS = [
     blocks: [[30, 10, 3], [84, 9, 4], [112, 10, 3], [140, 9, 3], [176, 10, 3]],
     enemies: [[10, 13, 'walker'], [33, 13, 'spiky'], [56, 13, 'walker'], [60, 13, 'spiky'],
       [82, 13, 'walker'], [86, 13, 'walker'], [108, 13, 'spiky'], [116, 13, 'walker'],
-      [136, 13, 'walker'], [142, 13, 'spiky'], [164, 13, 'walker'], [170, 13, 'walker'],
-      [190, 13, 'walker'], [194, 13, 'spiky'], [199, 13, 'boss']],
+      [136, 13, 'walker'], [141, 9, 'spiky'], [164, 13, 'walker'], [170, 13, 'walker'],
+      [188, 13, 'walker'], [192, 13, 'spiky'], [199, 13, 'boss']],
     coins: coins(
       line(6, 9, 11), line(30, 32, 9), arc(21, 25, 10, 2), line(36, 39, 11),
       arc(45, 49, 10, 2), line(54, 58, 11), line(60, 62, 10), line(64, 68, 11),
@@ -553,7 +553,7 @@ const Game = {
       x: s.x + (16 - w) / 2, y: s.y - h, w, h, vx: 0, vy: 0,
       dir: -1, type: s.type, hp: boss ? 3 : 1, alive: true, hitTimer: 0,
       deadTimer: 0, anim: Math.random() * 6, onGround: false,
-      homeX: s.x + (16 - w) / 2, patrol: boss ? 3 * TILE : 4 * TILE
+      homeX: s.x + (16 - w) / 2, patrol: boss ? 3 * TILE : (s.type === 'spiky' ? 2 * TILE : 4 * TILE)
     };
   },
 
@@ -776,10 +776,10 @@ Object.assign(Game, {
     const hy1 = Math.floor(p.y / TILE), hy2 = Math.floor((p.y + p.h - 0.01) / TILE);
     for (let ty = hy1; ty <= hy2; ty++) {
       for (let tx = hx1; tx <= hx2; tx++) {
-        if (tileAt(l, tx, ty) === T.HAZARD) { this.hurt(); return; }
+        if (tileAt(l, tx, ty) === T.HAZARD) { this.lastHurt = 'hazard'; this.hurt(); return; }
       }
     }
-    if (p.y > l.height + 32) { this.hurt(); return; }
+    if (p.y > l.height + 32) { this.lastHurt = 'fall'; this.hurt(); return; }
 
     p.anim += Math.abs(p.vx) * 0.22 + 0.01;
     p.squash *= 0.86;
@@ -912,6 +912,7 @@ Object.assign(Game, {
           }
           UI.syncHud();
         } else if (p.invuln <= 0) {
+          this.lastHurt = 'enemy:' + e.type;
           this.hurt();
         }
       }
@@ -1735,7 +1736,8 @@ window.__bb = {
       platforms: Game.platforms.map(p => ({ x: +p.x.toFixed(1), y: +p.y.toFixed(1), w: p.w, axis: p.axis })),
       camera: { x: +Game.camera.x.toFixed(1), y: +Game.camera.y.toFixed(1) },
       view: { w: Game.view.w, h: Game.view.h },
-      stars: window.__lastStars || null
+      stars: window.__lastStars || null,
+      lastHurt: Game.lastHurt || null
     };
   },
   solidAt(tx, ty) {
