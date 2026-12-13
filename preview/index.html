@@ -105,7 +105,6 @@ button.ghost { width:min(320px,88vw); padding:12px; border-radius:14px; cursor:p
     <h1 class="title">Bumble Bolt</h1>
     <p class="sub">Run, jump, pop the critters, reach the flag.</p>
     <div class="namebox">
-      <input id="nameInput" class="name" maxlength="12" placeholder="Your name" autocomplete="off" spellcheck="false">
       <button class="main" id="btn-start">PLAY</button>
     </div>
     <button class="ghost" id="btn-choose">Choose a level</button>
@@ -335,6 +334,54 @@ const THEMES = {
     brick: '#4b4a78', brickTop: '#6f6ea6', hazard: '#7a2bd6', hazardTop: '#c08bff',
     accent: '#ffe066', cloud: 'rgba(120,140,220,.25)', star: true
   },
+  desert: {
+    sky: ['#ffd79a', '#fff3d6'], sun: '#fff0c0',
+    far: '#f0cf90', near: '#d9a441', ground: '#d9a441', groundTop: '#f0c46a', groundDeep: '#8a6420',
+    brick: '#c08a4a', brickTop: '#e0b070', hazard: '#e08b2f', hazardTop: '#ffcf7a',
+    accent: '#ffd93d', cloud: 'rgba(255,255,255,.6)', star: false
+  },
+  ice: {
+    sky: ['#cfe9ff', '#f2fbff'], sun: '#ffffff',
+    far: '#dff2ff', near: '#a8d8ef', ground: '#a8d8ef', groundTop: '#d6f0ff', groundDeep: '#5f8fa8',
+    brick: '#8fb8cf', brickTop: '#bcd9e8', hazard: '#4aa3d8', hazardTop: '#a8e2ff',
+    accent: '#ffd93d', cloud: 'rgba(255,255,255,.9)', star: false
+  },
+  cave: {
+    sky: ['#2a2440', '#3d3555'], sun: '#d8c8ff',
+    far: '#3a3155', near: '#2b2440', ground: '#5b4a6b', groundTop: '#7d6a8f', groundDeep: '#2e2440',
+    brick: '#6b5a7a', brickTop: '#8f7ea0', hazard: '#8b2fd0', hazardTop: '#c98bff',
+    accent: '#ffe066', cloud: 'rgba(180,170,255,.18)', star: true
+  },
+  volcano: {
+    sky: ['#3a1f1f', '#6b2f1f'], sun: '#ff9a5a',
+    far: '#4a2622', near: '#33201c', ground: '#5a3a34', groundTop: '#7d4a3f', groundDeep: '#2e1a16',
+    brick: '#6b3f30', brickTop: '#8f5a44', hazard: '#ff5a1f', hazardTop: '#ffb070',
+    accent: '#ffd93d', cloud: 'rgba(255,150,100,.18)', star: true
+  },
+  candy: {
+    sky: ['#ffd1e8', '#fff0f7'], sun: '#fff3b0',
+    far: '#ffc2e0', near: '#f79ac6', ground: '#f79ac6', groundTop: '#ffc2e0', groundDeep: '#a35c84',
+    brick: '#d98ab0', brickTop: '#f0b0cd', hazard: '#a855f7', hazardTop: '#e0b0ff',
+    accent: '#ffd93d', cloud: 'rgba(255,255,255,.9)', star: false
+  },
+  jungle: {
+    sky: ['#8fd8a8', '#e6ffe9'], sun: '#fff6c9',
+    far: '#7fc98f', near: '#4f9c62', ground: '#4f9c62', groundTop: '#7fc98f', groundDeep: '#2b5c39',
+    brick: '#8a6b3a', brickTop: '#b08a52', hazard: '#2f7f4f', hazardTop: '#8fe3b0',
+    accent: '#ffd93d', cloud: 'rgba(255,255,255,.7)', star: false
+  },
+  crystal: {
+    sky: ['#1e2a4a', '#3b4f7a'], sun: '#d6e4ff',
+    far: '#2e3f66', near: '#1f2c4a', ground: '#3f5a8a', groundTop: '#6f8fc0', groundDeep: '#1a2540',
+    brick: '#5a6f9a', brickTop: '#8fa3c8', hazard: '#7b3fd6', hazardTop: '#c0a0ff',
+    accent: '#7ef0ff', cloud: 'rgba(160,200,255,.2)', star: true
+  },
+  storm: {
+    sky: ['#4a5a6a', '#8fa0b0'], sun: '#dfe8f0',
+    far: '#6b7a8a', near: '#45525f', ground: '#5a6a78', groundTop: '#8fa0ae', groundDeep: '#2a343d',
+    brick: '#4f5a66', brickTop: '#7f8a96', hazard: '#3f6fd8', hazardTop: '#9fc0ff',
+    accent: '#ffe066', cloud: 'rgba(230,240,255,.55)', star: false
+  },
   sky: {
     sky: ['#7fb6ff', '#dce9ff'], sun: '#ffffff',
     far: '#cfe0ff', near: '#a9c4ff', ground: '#8ea6e8', groundTop: '#b7c8ff', groundDeep: '#5c6ea8',
@@ -505,6 +552,286 @@ const LEVELS = [
       line(112, 114, 9), line(118, 120, 10), line(124, 128, 11), arc(125, 129, 10, 2),
       line(140, 142, 8), line(146, 150, 11), arc(153, 157, 10, 2), line(162, 168, 11),
       line(170, 172, 10), line(176, 178, 9), line(184, 190, 11)
+    )
+  },
+  {
+    id: 6, name: 'Desert Dash', theme: 'desert', cols: 210, rows: 15, floor: 13,
+    start: [2, 12], goal: [206, 12],
+    ground: [[0, 24], [28, 50], [54, 78], [82, 106], [110, 134], [138, 162], [166, 210]],
+    blocks: [[8, 10, 3], [34, 9, 4], [62, 10, 3], [90, 9, 4], [118, 10, 3], [146, 9, 3], [176, 10, 3]],
+    platforms: [[51, 12, 3, 'h', 2, 0.9], [107, 12, 3, 'h', 2, 1.0], [163, 12, 3, 'h', 2, 0.95]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [33, 13, 'walker'], [40, 13, 'walker'],
+      [60, 13, 'walker'], [68, 13, 'walker'], [88, 13, 'walker'], [91, 9, 'walker'],
+      [116, 13, 'walker'], [124, 13, 'walker'], [144, 13, 'walker'], [152, 13, 'walker'],
+      [172, 13, 'walker'], [180, 13, 'walker'], [190, 13, 'walker'], [200, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), line(8, 10, 9), arc(25, 27, 10, 2), line(30, 36, 11), line(34, 37, 8),
+      arc(51, 53, 10, 2), line(56, 62, 11), line(62, 64, 9), arc(79, 81, 10, 2),
+      line(84, 90, 11), line(90, 93, 8), arc(107, 109, 10, 2), line(112, 118, 11),
+      line(118, 120, 9), arc(135, 137, 10, 2), line(140, 146, 11), line(146, 148, 8),
+      arc(163, 165, 10, 2), line(168, 176, 11), line(176, 178, 9), line(192, 202, 11)
+    )
+  },
+  {
+    id: 7, name: 'Ice Hollow', theme: 'ice', cols: 220, rows: 15, floor: 13,
+    start: [2, 12], goal: [216, 12],
+    ground: [[0, 22], [26, 46], [50, 72], [76, 98], [102, 124], [128, 150], [154, 176], [180, 220]],
+    hazards: [[23, 25, 13], [47, 49, 13], [73, 75, 13], [99, 101, 13], [125, 127, 13], [151, 153, 13], [177, 179, 13]],
+    blocks: [[8, 10, 3], [34, 9, 4], [60, 10, 3], [86, 9, 4], [112, 10, 3], [138, 9, 3], [164, 10, 3], [196, 9, 3]],
+    platforms: [[47, 12, 4, 'h', 1, 1.0], [99, 12, 4, 'h', 1, 1.05], [151, 12, 4, 'h', 1, 1.0]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [33, 13, 'walker'], [40, 13, 'walker'],
+      [57, 13, 'walker'], [65, 13, 'walker'], [84, 13, 'walker'], [92, 13, 'walker'],
+      [110, 13, 'walker'], [118, 13, 'walker'], [136, 13, 'walker'], [144, 13, 'walker'],
+      [162, 13, 'walker'], [170, 13, 'walker'], [188, 13, 'walker'], [200, 13, 'walker'],
+      [210, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), arc(23, 26, 10, 2), line(30, 36, 11), line(34, 37, 8),
+      arc(47, 50, 10, 2), line(54, 60, 11), line(60, 62, 9), arc(73, 76, 10, 2),
+      line(80, 86, 11), line(86, 89, 8), arc(99, 102, 10, 2), line(106, 112, 11),
+      line(112, 114, 9), arc(125, 128, 10, 2), line(132, 138, 11), line(138, 140, 8),
+      arc(151, 154, 10, 2), line(158, 164, 11), line(164, 166, 9), arc(177, 180, 10, 2),
+      line(184, 190, 11), line(196, 198, 8), line(202, 212, 11)
+    )
+  },
+  {
+    id: 8, name: 'Cave Crawl', theme: 'cave', cols: 200, rows: 15, floor: 13,
+    start: [2, 12], goal: [194, 12],
+    ground: [[0, 26], [30, 54], [58, 84], [88, 112], [116, 142], [146, 200]],
+    blocks: [[8, 9, 3], [20, 10, 3], [36, 9, 4], [48, 10, 3], [64, 9, 3], [76, 10, 4],
+      [94, 9, 3], [106, 10, 3], [122, 9, 4], [134, 10, 3], [152, 9, 3], [166, 10, 4], [180, 9, 3]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [38, 13, 'walker'], [50, 13, 'walker'],
+      [66, 13, 'walker'], [92, 13, 'walker'], [96, 13, 'walker'], [102, 13, 'walker'],
+      [124, 13, 'walker'], [132, 13, 'walker'], [154, 13, 'walker'], [170, 13, 'walker'],
+      [186, 13, 'walker']],
+    coins: coins(
+      line(4, 8, 11), line(10, 14, 11), arc(27, 29, 10, 2), line(32, 38, 11),
+      line(40, 44, 11), arc(55, 57, 10, 2), line(60, 66, 11), line(68, 72, 11),
+      arc(85, 87, 10, 2), line(90, 96, 11), line(98, 102, 11), arc(113, 115, 10, 2),
+      line(118, 124, 11), line(126, 130, 11), arc(143, 145, 10, 2), line(148, 154, 11),
+      line(158, 164, 11), line(170, 176, 11), line(182, 190, 11)
+    )
+  },
+  {
+    id: 9, name: 'Volcano Rim', theme: 'volcano', cols: 230, rows: 15, floor: 13,
+    start: [2, 12], goal: [226, 12],
+    ground: [[0, 25], [28, 53], [56, 81], [84, 109], [112, 137], [140, 165], [168, 193], [196, 230]],
+    hazards: [[25, 28, 13], [53, 56, 13], [81, 84, 13], [109, 112, 13], [137, 140, 13], [165, 168, 13], [193, 196, 13]],
+    blocks: [[8, 10, 3], [35, 9, 4], [63, 10, 3], [91, 9, 4], [119, 10, 3], [147, 9, 3], [175, 10, 3], [205, 10, 3]],
+    platforms: [[81, 12, 3, 'h', 2, 1.0], [137, 12, 3, 'h', 2, 1.0]],
+    enemies: [[12, 13, 'walker'], [19, 13, 'walker'], [36, 13, 'walker'], [44, 13, 'walker'],
+      [64, 13, 'walker'], [72, 13, 'walker'], [92, 13, 'walker'], [100, 13, 'walker'],
+      [120, 13, 'walker'], [128, 13, 'walker'], [148, 13, 'walker'], [156, 13, 'walker'],
+      [176, 13, 'walker'], [184, 13, 'walker'], [204, 13, 'walker'], [210, 13, 'walker'],
+      [218, 13, 'boss']],
+    coins: coins(
+      line(5, 9, 11), arc(25, 28, 10, 2), line(32, 38, 11), line(35, 38, 8),
+      arc(53, 56, 10, 2), line(60, 66, 11), line(63, 65, 9), arc(81, 84, 10, 2),
+      line(88, 94, 11), line(91, 94, 8), arc(109, 112, 10, 2), line(116, 122, 11),
+      line(119, 121, 9), arc(137, 140, 10, 2), line(144, 150, 11), line(147, 149, 8),
+      arc(165, 168, 10, 2), line(172, 178, 11), line(175, 177, 9), arc(193, 196, 10, 2),
+      line(200, 208, 11), line(205, 207, 8), line(212, 222, 11)
+    )
+  },
+  {
+    id: 10, name: 'Candy Canyon', theme: 'candy', cols: 215, rows: 15, floor: 13,
+    start: [2, 12], goal: [210, 12],
+    ground: [[0, 24], [29, 52], [57, 80], [85, 110], [115, 140], [145, 170], [175, 215]],
+    conveyors: [[40, 13, 4, 1], [96, 13, 4, -1], [156, 13, 4, 1]],
+    platforms: [[25, 12, 4, 'h', 1, 1.0], [81, 12, 4, 'h', 1, 1.0], [141, 12, 4, 'h', 1, 1.05], [171, 12, 4, 'h', 1, 1.0]],
+    blocks: [[8, 10, 3], [35, 9, 4], [62, 10, 3], [90, 9, 4], [120, 10, 3], [150, 9, 3], [180, 10, 3], [198, 9, 4]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [34, 13, 'walker'], [44, 13, 'walker'],
+      [60, 13, 'walker'], [70, 13, 'walker'], [88, 13, 'walker'], [100, 13, 'walker'],
+      [118, 13, 'walker'], [130, 13, 'walker'], [148, 13, 'walker'], [160, 13, 'walker'],
+      [178, 13, 'walker'], [190, 13, 'walker'], [200, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), arc(25, 28, 10, 2), line(32, 38, 11), line(35, 38, 8),
+      arc(53, 56, 10, 2), line(60, 66, 11), line(62, 64, 9), arc(81, 84, 10, 2),
+      line(88, 94, 11), line(90, 93, 8), arc(111, 114, 10, 2), line(118, 124, 11),
+      line(120, 122, 9), arc(141, 144, 10, 2), line(148, 154, 11), line(150, 152, 8),
+      arc(171, 174, 10, 2), line(178, 184, 11), line(180, 182, 9), line(192, 206, 11)
+    )
+  },
+  {
+    id: 11, name: 'Jungle Run', theme: 'jungle', cols: 220, rows: 15, floor: 13,
+    start: [2, 12], goal: [216, 12],
+    ground: [[0, 26], [30, 54], [58, 84], [88, 112], [116, 142], [146, 172], [176, 220]],
+    blocks: [[8, 9, 3], [36, 10, 4], [64, 9, 3], [94, 10, 4], [122, 9, 3], [152, 10, 3], [182, 9, 4]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [38, 13, 'walker'],
+      [42, 13, 'walker'],  [62, 13, 'walker'], [72, 13, 'walker'],
+      [78, 13, 'walker'], [102, 13, 'walker'], [104, 13, 'walker'],
+      [124, 13, 'walker'], [130, 13, 'walker'], [138, 13, 'walker'], [150, 13, 'walker'],
+      [160, 13, 'walker'], [164, 13, 'walker'], [184, 13, 'walker'], [190, 13, 'walker'],
+      [200, 13, 'walker'], [210, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), line(8, 10, 8), arc(27, 29, 10, 2), line(32, 38, 11),
+      line(36, 39, 9), arc(55, 57, 10, 2), line(60, 66, 11), line(64, 66, 8),
+      arc(85, 87, 10, 2), line(90, 96, 11), line(94, 97, 9), arc(113, 115, 10, 2),
+      line(118, 124, 11), line(122, 124, 8), arc(143, 145, 10, 2), line(148, 154, 11),
+      line(152, 154, 9), arc(173, 175, 10, 2), line(178, 184, 11), line(182, 185, 8),
+      line(196, 212, 11)
+    )
+  },
+  {
+    id: 12, name: 'Frozen Lake', theme: 'ice', cols: 225, rows: 15, floor: 13,
+    start: [2, 12], goal: [221, 12],
+    ground: [[0, 22], [26, 48], [52, 74], [78, 100], [104, 126], [130, 152], [156, 178], [182, 225]],
+    hazards: [[23, 25, 13], [49, 51, 13], [75, 77, 13], [101, 103, 13], [127, 129, 13], [153, 155, 13], [179, 181, 13]],
+    platforms: [[23, 12, 4, 'h', 1, 1.05], [75, 12, 4, 'h', 1, 1.0], [127, 12, 4, 'h', 1, 1.05], [179, 12, 4, 'h', 1, 1.0]],
+    blocks: [[8, 9, 3], [32, 10, 3], [58, 9, 4], [84, 10, 3], [110, 9, 3], [136, 10, 4], [162, 9, 3], [196, 10, 3]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [32, 13, 'walker'], [40, 13, 'walker'],
+      [58, 13, 'walker'], [66, 13, 'walker'], [84, 13, 'walker'], [92, 13, 'walker'],
+      [110, 13, 'walker'], [118, 13, 'walker'], [136, 13, 'walker'], [144, 13, 'walker'],
+      [162, 13, 'walker'], [170, 13, 'walker'], [188, 13, 'walker'], [200, 13, 'walker'],
+      [212, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), arc(23, 25, 10, 2), line(30, 36, 11), line(32, 34, 9),
+      arc(49, 51, 10, 2), line(56, 62, 11), line(58, 61, 8), arc(75, 77, 10, 2),
+      line(82, 88, 11), line(84, 86, 9), arc(101, 103, 10, 2), line(108, 114, 11),
+      line(110, 112, 8), arc(127, 129, 10, 2), line(134, 140, 11), line(136, 139, 9),
+      arc(153, 155, 10, 2), line(160, 166, 11), line(162, 164, 8), arc(179, 181, 10, 2),
+      line(186, 194, 11), line(196, 198, 9), line(204, 218, 11)
+    )
+  },
+  {
+    id: 13, name: 'Sand Storm', theme: 'desert', cols: 230, rows: 15, floor: 13,
+    start: [2, 12], goal: [226, 12],
+    ground: [[0, 25], [28, 51], [54, 77], [80, 103], [106, 129], [132, 155], [158, 181], [184, 230]],
+    springs: [[12, 12], [64, 12], [118, 12], [172, 12]],
+    blocks: [[8, 9, 3], [36, 10, 4], [90, 9, 3], [144, 10, 4], [196, 9, 3]],
+    enemies: [[18, 13, 'walker'], [38, 13, 'walker'], [44, 13, 'walker'],
+      [60, 13, 'walker'], [70, 13, 'walker'], [86, 13, 'walker'], [96, 13, 'walker'],
+      [112, 13, 'walker'], [122, 13, 'walker'], [138, 13, 'walker'], [148, 13, 'walker'],
+      [164, 13, 'walker'], [176, 13, 'walker'], [190, 13, 'walker'], [200, 13, 'walker'],
+      [210, 13, 'walker'], [220, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), line(8, 10, 8), arc(25, 28, 10, 2), line(32, 38, 11),
+      line(36, 39, 9), arc(51, 54, 10, 2), line(58, 62, 11), line(64, 66, 9),
+      arc(77, 80, 10, 2), line(84, 90, 11), line(90, 92, 8), arc(103, 106, 10, 2),
+      line(110, 116, 11), line(118, 120, 9), arc(129, 132, 10, 2), line(136, 142, 11),
+      line(144, 146, 8), arc(155, 158, 10, 2), line(162, 168, 11), line(172, 174, 9),
+      arc(181, 184, 10, 2), line(188, 194, 11), line(196, 198, 8), line(204, 222, 11)
+    )
+  }
+,
+  {
+    id: 14, name: 'Crystal Caves', theme: 'crystal', cols: 235, rows: 15, floor: 13,
+    start: [2, 12], goal: [231, 12],
+    ground: [[0, 24], [29, 52], [55, 80], [85, 108], [111, 136], [141, 164], [167, 192], [197, 235]],
+    platforms: [[25, 12, 4, 'h', 1, 1.0], [81, 12, 4, 'h', 1, 1.05], [137, 12, 4, 'h', 1, 1.0], [193, 12, 4, 'h', 1, 1.0]],
+    blocks: [[8, 9, 3], [36, 10, 4], [64, 9, 3], [92, 10, 4], [120, 9, 3], [148, 10, 3], [176, 9, 4], [206, 10, 3]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [34, 13, 'walker'], [44, 13, 'walker'],
+      [60, 13, 'walker'], [70, 13, 'walker'], [88, 13, 'walker'], [98, 13, 'walker'],
+      [116, 13, 'walker'], [126, 13, 'walker'], [144, 13, 'walker'], [154, 13, 'walker'],
+      [172, 13, 'walker'], [182, 13, 'walker'], [200, 13, 'walker'], [208, 13, 'walker'],
+      [220, 13, 'boss']],
+    coins: coins(
+      line(5, 9, 11), line(8, 10, 8), arc(25, 28, 10, 2), line(32, 38, 11),
+      line(36, 39, 9), arc(53, 56, 10, 2), line(60, 66, 11), line(64, 66, 8),
+      arc(81, 84, 10, 2), line(88, 94, 11), line(92, 95, 9), arc(109, 112, 10, 2),
+      line(116, 122, 11), line(120, 122, 8), arc(137, 140, 10, 2), line(144, 150, 11),
+      line(148, 150, 9), arc(165, 168, 10, 2), line(172, 178, 11), line(176, 179, 8),
+      arc(193, 196, 10, 2), line(200, 206, 11), line(206, 208, 9), line(212, 226, 11)
+    )
+  },
+  {
+    id: 15, name: 'Night Falls', theme: 'night', cols: 240, rows: 15, floor: 13,
+    start: [2, 12], goal: [236, 12],
+    ground: [[0, 22], [27, 48], [53, 74], [79, 100], [105, 126], [131, 152], [157, 178], [183, 204], [209, 240]],
+    blocks: [[8, 9, 3], [34, 10, 3], [60, 9, 4], [86, 10, 3], [112, 9, 3], [138, 10, 4], [164, 9, 3], [190, 10, 3], [216, 9, 3]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [32, 13, 'walker'], [40, 13, 'walker'],
+      [58, 13, 'walker'], [66, 13, 'walker'], [84, 13, 'walker'], [92, 13, 'walker'],
+      [110, 13, 'walker'], [118, 13, 'walker'], [136, 13, 'walker'], [144, 13, 'walker'],
+      [162, 13, 'walker'], [170, 13, 'walker'], [188, 13, 'walker'], [196, 13, 'walker'],
+      [214, 13, 'walker'], [224, 13, 'walker'], [232, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), line(8, 10, 8), arc(23, 26, 10, 2), line(30, 36, 11),
+      line(34, 36, 9), arc(49, 52, 10, 2), line(56, 62, 11), line(60, 63, 8),
+      arc(75, 78, 10, 2), line(82, 88, 11), line(86, 88, 9), arc(101, 104, 10, 2),
+      line(108, 114, 11), line(112, 114, 8), arc(127, 130, 10, 2), line(134, 140, 11),
+      line(138, 141, 9), arc(153, 156, 10, 2), line(160, 166, 11), line(164, 166, 8),
+      arc(179, 182, 10, 2), line(186, 192, 11), line(190, 192, 9), arc(205, 208, 10, 2),
+      line(212, 218, 11), line(216, 218, 8), line(226, 234, 11)
+    )
+  },
+  {
+    id: 16, name: 'Vine Vault', theme: 'greenhouse', cols: 225, rows: 15, floor: 13,
+    start: [2, 12], goal: [221, 12],
+    ground: [[0, 26], [31, 54], [59, 82], [87, 110], [115, 138], [143, 166], [171, 194], [199, 225]],
+    conveyors: [[44, 13, 4, 1], [100, 13, 4, -1], [156, 13, 4, 1]],
+    blocks: [[8, 9, 3], [36, 10, 4], [64, 9, 3], [92, 10, 4], [120, 9, 3], [148, 10, 3], [176, 9, 4], [206, 10, 3]],
+    enemies: [[12, 13, 'walker'], [20, 13, 'walker'], [37, 9, 'spiky'], [48, 13, 'walker'],
+      [62, 13, 'walker'], [72, 13, 'walker'], [93, 9, 'spiky'], [104, 13, 'walker'],
+      [118, 13, 'walker'], [128, 13, 'walker'], [146, 13, 'walker'], [158, 13, 'walker'],
+      [177, 9, 'spiky'], [186, 13, 'walker'], [202, 13, 'walker'], [212, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), arc(27, 30, 10, 2), line(34, 40, 11), line(36, 39, 8),
+      arc(55, 58, 10, 2), line(62, 68, 11), line(64, 66, 8), arc(83, 86, 10, 2),
+      line(90, 96, 11), line(92, 95, 9), arc(111, 114, 10, 2), line(118, 124, 11),
+      line(120, 122, 8), arc(139, 142, 10, 2), line(146, 152, 11), line(148, 150, 9),
+      arc(167, 170, 10, 2), line(174, 180, 11), line(176, 179, 8), arc(195, 198, 10, 2),
+      line(202, 208, 11), line(206, 208, 9), line(212, 218, 11)
+    )
+  },
+  {
+    id: 17, name: 'Sky High', theme: 'sky', cols: 230, rows: 15, floor: 13,
+    start: [2, 12], goal: [226, 12],
+    ground: [[0, 24], [29, 50], [53, 76], [81, 102], [105, 128], [133, 154], [157, 180], [185, 230]],
+    springs: [[14, 12], [66, 12], [120, 12], [172, 12], [210, 12]],
+    platforms: [[25, 12, 4, 'h', 1, 1.0], [77, 12, 4, 'h', 1, 1.0], [129, 12, 4, 'h', 1, 1.05], [181, 12, 4, 'h', 1, 1.0]],
+    blocks: [[8, 9, 3], [36, 10, 3], [90, 9, 4], [144, 10, 3], [198, 9, 3]],
+    enemies: [[18, 13, 'walker'], [22, 13, 'walker'], [38, 13, 'walker'], [44, 13, 'walker'],
+      [62, 13, 'walker'], [72, 13, 'walker'], [88, 13, 'walker'], [96, 13, 'walker'],
+      [114, 13, 'walker'], [124, 13, 'walker'], [140, 13, 'walker'], [150, 13, 'walker'],
+      [166, 13, 'walker'], [176, 13, 'walker'], [192, 13, 'walker'], [202, 13, 'walker'],
+      [216, 13, 'walker']],
+    coins: coins(
+      line(5, 9, 11), line(8, 10, 8), arc(25, 28, 10, 2), line(32, 38, 11),
+      line(36, 38, 9), arc(51, 54, 10, 2), line(58, 64, 11), line(66, 68, 9),
+      arc(77, 80, 10, 2), line(84, 90, 11), line(90, 93, 8), arc(103, 106, 10, 2),
+      line(110, 116, 11), line(120, 122, 9), arc(129, 132, 10, 2), line(136, 142, 11),
+      line(144, 146, 8), arc(155, 158, 10, 2), line(162, 168, 11), line(172, 174, 9),
+      arc(181, 184, 10, 2), line(188, 194, 11), line(198, 200, 8), line(204, 222, 11)
+    )
+  },
+  {
+    id: 18, name: 'Hive Rush', theme: 'hive', cols: 210, rows: 18, floor: 16,
+    start: [2, 15], goal: [206, 15],
+    ground: [[0, 25], [28, 51], [54, 77], [80, 105], [108, 133], [136, 161], [164, 210]],
+    springs: [[12, 15], [64, 15], [118, 15], [150, 15]],
+    blocks: [[8, 12, 4], [34, 9, 4], [60, 12, 3], [88, 9, 4], [116, 12, 3], [144, 9, 4], [172, 12, 4], [186, 9, 4]],
+    enemies: [[18, 16, 'walker'], [22, 16, 'walker'], [36, 16, 'walker'], [44, 16, 'walker'],
+      [62, 16, 'walker'], [70, 16, 'walker'], [90, 16, 'walker'], [98, 16, 'walker'],
+      [118, 16, 'walker'], [126, 16, 'walker'], [146, 16, 'walker'], [154, 16, 'walker'],
+      [176, 16, 'walker'], [190, 16, 'walker'], [200, 16, 'walker']],
+    coins: coins(
+      line(4, 7, 14), line(8, 11, 11), arc(25, 28, 13, 2), line(32, 38, 14),
+      line(34, 37, 8), arc(51, 54, 13, 2), line(58, 62, 14), line(60, 62, 11),
+      arc(79, 82, 13, 2), line(86, 92, 14), line(88, 91, 8), arc(107, 110, 13, 2),
+      line(114, 118, 14), line(116, 118, 11), arc(135, 138, 13, 2), line(142, 148, 14),
+      line(144, 147, 8), arc(163, 166, 13, 2), line(170, 176, 14), line(172, 174, 11),
+      line(186, 189, 8), line(192, 202, 14)
+    )
+  },
+  {
+    id: 19, name: 'Final Ascent', theme: 'volcano', cols: 250, rows: 15, floor: 13,
+    start: [2, 12], goal: [246, 12],
+    ground: [[0, 24], [29, 52], [57, 80], [85, 108], [113, 136], [141, 164], [169, 192], [197, 220], [225, 250]],
+    hazards: [[25, 28, 13], [53, 56, 13], [81, 84, 13], [109, 112, 13], [137, 140, 13], [165, 168, 13], [193, 196, 13], [221, 224, 13]],
+    platforms: [[81, 12, 4, 'h', 1, 1.0], [137, 12, 4, 'h', 1, 1.05], [193, 12, 4, 'h', 1, 1.0]],
+    blocks: [[8, 9, 3], [36, 10, 4], [64, 9, 3], [92, 10, 4], [120, 9, 3], [148, 10, 3], [176, 9, 4], [204, 10, 3], [232, 9, 3]],
+    enemies: [[12, 13, 'walker'], [18, 13, 'walker'], [34, 13, 'walker'], [44, 13, 'walker'],
+      [60, 13, 'walker'], [72, 13, 'walker'], [88, 13, 'walker'], [100, 13, 'walker'],
+      [116, 13, 'walker'], [128, 13, 'walker'], [144, 13, 'walker'], [156, 13, 'walker'],
+      [172, 13, 'walker'], [184, 13, 'walker'], [200, 13, 'walker'], [210, 13, 'walker'],
+      [236, 13, 'boss']],
+    coins: coins(
+      line(5, 9, 11), line(8, 10, 8), arc(25, 28, 10, 2), line(32, 38, 11),
+      line(36, 39, 9), arc(53, 56, 10, 2), line(60, 66, 11), line(64, 66, 8),
+      arc(81, 84, 10, 2), line(88, 94, 11), line(92, 95, 9), arc(109, 112, 10, 2),
+      line(116, 122, 11), line(120, 122, 8), arc(137, 140, 10, 2), line(144, 150, 11),
+      line(148, 150, 9), arc(165, 168, 10, 2), line(172, 178, 11), line(176, 179, 8),
+      arc(193, 196, 10, 2), line(200, 206, 11), line(204, 206, 9), arc(221, 224, 10, 2),
+      line(228, 234, 11), line(232, 234, 8), line(238, 244, 11)
     )
   }
 ];
@@ -1516,6 +1843,93 @@ Object.assign(Renderer, {
   }
 });
 
+/* ===== ads.js ===== */
+'use strict';
+/* Bumble Bolt - interstitial ads (same networks and pattern as Prism Pop / Flag Wars).
+   AD_ENABLED is the single switch: portal builds (Playgama, CrazyGames, itch) must ship with it false. */
+
+const AD_ENABLED = false;
+
+const AD = {
+  CONFIG: {
+    cleanAdsSrc: 'https://api.cleanads.ai/sdk/v1.js',
+    cleanAdsInterstitial: 'pl_CKi_0CTdvicl',          // per-app placement id from the CleanAds dashboard
+    gigaSrc: 'https://ad.gigapub.tech/script?id=9499',
+    adsgramSrc: 'https://sad.adsgram.ai/js/sad.min.js',
+    adsgramBlock: '',                  // per-app block id
+    timeoutMs: 45000
+  },
+  _ctl: { clean: null },
+  _loaded: {},
+  _busy: false,
+  lastShownAt: 0,
+
+  // one interstitial after level 2, then after every third level (2, 5, 8, 11, ...)
+  isDue(levelIndex) {
+    if (levelIndex === 1) return true;
+    return (levelIndex + 1) % 3 === 0 && levelIndex >= 4;
+  },
+
+  loadScript(src, ready) {
+    if (this._loaded[src]) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => { this._loaded[src] = true; (ready() ? resolve() : reject(new Error('sdk'))); };
+      s.onerror = () => { s.remove(); reject(new Error('net')); };
+      document.head.appendChild(s);
+      setTimeout(() => { if (ready()) { this._loaded[src] = true; resolve(); } else reject(new Error('timeout')); }, 10000);
+    });
+  },
+
+  withTimeout(p, ms) {
+    return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+  },
+
+  async cleanAds() {
+    if (!this.CONFIG.cleanAdsInterstitial) throw new Error('no placement');
+    await this.loadScript(this.CONFIG.cleanAdsSrc,
+      () => window.CleanAds && typeof window.CleanAds.init === 'function');
+    if (!this._ctl.clean) {
+      this._ctl.clean = window.CleanAds.init({ placementId: this.CONFIG.cleanAdsInterstitial, userId: 'bb', test: false });
+    }
+    await this._ctl.clean.show();
+  },
+
+  async giga() {
+    await this.loadScript(this.CONFIG.gigaSrc, () => typeof window.showGiga === 'function');
+    await window.showGiga();
+  },
+
+  async adsgram() {
+    if (!this.CONFIG.adsgramBlock) throw new Error('no block');
+    await this.loadScript(this.CONFIG.adsgramSrc,
+      () => window.Adsgram && typeof window.Adsgram.init === 'function');
+    if (!this._ctl.adsgram) this._ctl.adsgram = window.Adsgram.init({ blockId: this.CONFIG.adsgramBlock });
+    await this._ctl.adsgram.show();
+  },
+
+  // Called only after a level is cleared. Never before the first level, never mid-level, never on a retry.
+  async interstitial(levelIndex) {
+    if (!AD_ENABLED || this._busy) return;
+    if (!this.isDue(levelIndex)) return;
+    const now = Date.now();
+    if (now - this.lastShownAt < 60000) return;   // never two ads close together
+    this._busy = true;
+    this.lastShownAt = now;
+    const chain = [() => this.cleanAds(), () => this.giga(), () => this.adsgram()];
+    for (const attempt of chain) {
+      try {
+        await this.withTimeout(attempt(), this.CONFIG.timeoutMs);
+        this._busy = false;
+        return;
+      } catch (e) { /* try the next network, stay silent */ }
+    }
+    this._busy = false;
+  }
+};
+
 /* ===== ui.js ===== */
 'use strict';
 /* Bumble Bolt - screens and HUD */
@@ -1527,12 +1941,11 @@ const UI = {
     const $ = id => document.getElementById(id);
     this.el = {
       hud: $('hud'), pad: $('pad'), lives: $('hud-lives'), coins: $('hud-coins'), score: $('hud-score'),
-      mute: $('btn-mute'), pause: $('btn-pause'), nameInput: $('nameInput'), grid: $('levelGrid'),
+      mute: $('btn-mute'), pause: $('btn-pause'), grid: $('levelGrid'),
       winStars: $('winStars'), winMedal: $('winMedal'), winName: $('winName'), winStats: $('winStats'),
       btnNext: $('btn-next'), btnReplay: $('btn-replay')
     };
 
-    this.el.nameInput.value = Save.data.name || '';
     this.el.mute.textContent = Save.data.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
 
     $('btn-start').addEventListener('click', () => this.startFromTitle());
@@ -1558,11 +1971,6 @@ const UI = {
     $('btn-restart').addEventListener('click', () => this.startLevel(Game.levelIndex));
     $('btn-pause-menu').addEventListener('click', () => { Game.state = 'title'; this.showLevels(); });
 
-    this.el.nameInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') this.startFromTitle();
-      e.stopPropagation();
-    });
-
     this.buildLevelGrid();
   },
 
@@ -1577,9 +1985,6 @@ const UI = {
   startFromTitle() {
     Sound.init();
     Sound.click();
-    const nm = (this.el.nameInput.value || '').trim().slice(0, 12);
-    Save.data.name = nm;
-    Save.write();
     this.startLevel(Math.min(Save.data.unlocked - 1, LEVELS.length - 1));
   },
 
@@ -1645,10 +2050,9 @@ const UI = {
 
   showWin(stars) {
     window.__lastStars = stars;
-    const name = (Save.data.name || 'Player');
     this.el.winStars.textContent = stars.map(v => (v ? '\u2605' : '\u2606')).join(' ');
     this.el.winMedal.innerHTML = this.starSvg(120);
-    this.el.winName.textContent = name;
+    this.el.winName.textContent = Game.level ? Game.level.def.name : 'Level clear';
     const s = Game.stats;
     this.el.winStats.textContent = 'Coins ' + s.coins + '/' + s.total + '  ·  Score ' + s.score +
       (stars[2] ? '  ·  no hits taken' : '');
@@ -1657,6 +2061,8 @@ const UI = {
     this.el.hud.classList.add('hidden');
     this.el.pad.classList.add('hidden');
     this.show('scr-win');
+    // one interstitial after the level is cleared, never before or during play
+    try { AD.interstitial(Game.levelIndex); } catch (e) { /* ads never break the game */ }
   },
 
   showLose() {
@@ -1749,6 +2155,7 @@ window.__bb = {
   consts() {
     return { TILE: TILE, T: T, PHYS: PHYS, levelCols: Game.level ? Game.level.cols : 0, levelRows: Game.level ? Game.level.rows : 0 };
   },
+  levels() { return LEVELS.map(l => l.name); },
   validate() {
     const l = Game.level, issues = [];
     if (!l) return ['no level'];
