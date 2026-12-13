@@ -180,6 +180,12 @@ const Save = {
       if (raw) Object.assign(this.data, JSON.parse(raw));
     } catch (e) { /* storage blocked (private mode) - game still works */ }
     if (!this.data.stars || typeof this.data.stars !== 'object') this.data.stars = {};
+    const max = (typeof LEVELS !== 'undefined' && LEVELS.length) ? LEVELS.length : 6;
+    if (!Number.isInteger(this.data.unlocked) || this.data.unlocked < 1) this.data.unlocked = 1;
+    if (this.data.unlocked > max) this.data.unlocked = max;
+    if (typeof this.data.name !== 'string') this.data.name = '';
+    if (typeof this.data.best !== 'number' || !isFinite(this.data.best) || this.data.best < 0) this.data.best = 0;
+    this.data.muted = !!this.data.muted;
     return this.data;
   },
   write() {
@@ -245,7 +251,7 @@ const Input = {
       Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', KeyZ: 'jump' };
     window.addEventListener('keydown', e => {
       if (e.code === 'KeyM') { Sound.muted = !Sound.muted; Save.data.muted = Sound.muted; Save.write(); UI.syncMute(); return; }
-      if (e.code === 'Escape' || e.code === 'KeyP') { Game.togglePause(); return; }
+      if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); Game.togglePause(); return; }
       const a = map[e.code];
       if (!a) return;
       e.preventDefault();
@@ -261,20 +267,25 @@ const Input = {
     window.addEventListener('blur', () => { this.left = this.right = this.jump = false; });
   },
   bindPad() {
+    const pointers = { left: new Set(), right: new Set(), jump: new Set() };
     document.querySelectorAll('#pad .btn').forEach(btn => {
       const action = btn.dataset.action;
       const press = e => {
         e.preventDefault();
         Sound.init();
-        if (action === 'jump' && !this.jump) this.jumpEdge = true;
+        if (action === 'jump' && pointers.jump.size === 0) this.jumpEdge = true;
+        pointers[action].add(e.pointerId);
         this[action] = true;
         btn.classList.add('down');
         try { btn.setPointerCapture(e.pointerId); } catch (err) { /* pointer already released */ }
       };
       const release = e => {
         if (e) e.preventDefault();
-        this[action] = false;
-        btn.classList.remove('down');
+        pointers[action].delete(e ? e.pointerId : -1);
+        if (pointers[action].size === 0) {
+          this[action] = false;
+          btn.classList.remove('down');
+        }
       };
       btn.addEventListener('pointerdown', press);
       btn.addEventListener('pointerup', release);
@@ -283,6 +294,7 @@ const Input = {
       btn.addEventListener('contextmenu', e => e.preventDefault());
     });
   },
+
   clear() { this.left = this.right = this.jump = false; this.jumpEdge = false; }
 };
 
@@ -426,6 +438,7 @@ const LEVELS = [
     id: 2, name: 'Hive Heights', theme: 'hive', cols: 190, rows: 18, floor: 16,
     start: [2, 15], goal: [186, 15],
     ground: [[0, 26], [30, 58], [62, 92], [96, 126], [130, 162], [166, 190]],
+    springs: [[64, 15], [168, 15]],
     blocks: [[8, 12, 4, 1], [14, 9, 4, 1], [36, 12, 4, 1], [42, 10, 4, 1], [68, 13, 3, 1],
       [74, 10, 3, 1], [100, 12, 4, 1], [106, 9, 4, 1], [134, 12, 3, 1], [142, 10, 4, 1],
       [170, 12, 4, 1], [176, 9, 4, 1]],
@@ -446,7 +459,7 @@ const LEVELS = [
     ground: [[0, 28], [32, 60], [64, 94], [98, 128], [132, 164], [168, 200]],
     conveyors: [[42, 13, 4, 1], [104, 13, 4, -1], [152, 13, 5, 1]],
     blocks: [[8, 10, 3], [70, 9, 4], [110, 10, 3], [140, 9, 3], [180, 10, 3]],
-    enemies: [[16, 13, 'spiky'], [20, 13, 'walker'], [46, 13, 'walker'], [50, 13, 'spiky'],
+    enemies: [[16, 13, 'spiky'], [20, 13, 'walker'], [40, 13, 'walker'], [44, 13, 'spiky'],
       [76, 13, 'walker'], [84, 13, 'spiky'], [112, 13, 'walker'], [118, 13, 'spiky'],
       [142, 13, 'walker'], [154, 13, 'spiky'], [178, 13, 'walker'], [190, 13, 'spiky']],
     coins: coins(
@@ -539,7 +552,8 @@ const Game = {
     return {
       x: s.x + (16 - w) / 2, y: s.y - h, w, h, vx: 0, vy: 0,
       dir: -1, type: s.type, hp: boss ? 3 : 1, alive: true, hitTimer: 0,
-      deadTimer: 0, anim: Math.random() * 6, onGround: false
+      deadTimer: 0, anim: Math.random() * 6, onGround: false,
+      homeX: s.x + (16 - w) / 2, patrol: boss ? 3 * TILE : 4 * TILE
     };
   },
 
@@ -548,7 +562,7 @@ const Game = {
     this.player = {
       x: l.start.x + 2, y: l.start.y, w: 11, h: 15, vx: 0, vy: 0,
       onGround: false, coyote: 0, buffer: 0, face: 1, dead: false, deadTimer: 0,
-      invuln: 0, riding: null, anim: 0, squash: 0
+      invuln: 0, riding: null, anim: 0, squash: 0, cut: false
     };
   },
 
@@ -636,8 +650,8 @@ const Game = {
   },
 
   togglePause() {
-    if (this.state === 'playing') { this.state = 'paused'; UI.showPause(); }
-    else if (this.state === 'paused') { this.state = 'playing'; UI.hidePause(); }
+    if (this.state === 'playing') { this.state = 'paused'; Input.clear(); UI.showPause(); }
+    else if (this.state === 'paused') { this.state = 'playing'; Input.clear(); UI.hidePause(); }
   }
 };
 
@@ -700,8 +714,11 @@ Object.assign(Game, {
     }
     if (p.invuln > 0) p.invuln -= DT;
 
-    // moving platform carries the player
-    if (p.riding) { p.x += p.riding.dx; p.y += p.riding.dy; }
+    // moving platform carries the player (through normal collision, so it cannot push into walls)
+    if (p.riding) {
+      if (p.riding.dx) collideX(p, l, p.riding.dx);
+      if (p.riding.dy) collideY(p, l, p.riding.dy);
+    }
     p.riding = null;
 
     const dir = (Input.right ? 1 : 0) - (Input.left ? 1 : 0);
@@ -721,33 +738,35 @@ Object.assign(Game, {
     if (p.buffer > 0 && p.coyote > 0) {
       p.vy = PHYS.jump;
       p.buffer = 0; p.coyote = 0; p.onGround = false;
+      p.cut = true;
       p.squash = -1;
       Sound.jump();
       this.dust(p.x + p.w / 2, p.y + p.h, 3);
     }
-    // short hop when the jump button is released early
-    if (!Input.jump && p.vy < 0) p.vy += 0.85;
+    // short hop when the jump button is released early (normal jumps only, never springs or stomps)
+    if (p.cut && !Input.jump && p.vy < 0) p.vy += 0.85;
     p.vy = Math.min(p.vy + PHYS.gravity, PHYS.maxFall);
 
     const prevBottom = p.y + p.h;
     p.onGround = false;
     collideX(p, l, p.vx);
     collideY(p, l, p.vy);
-    if (p.onGround) { p.coyote = PHYS.coyote; p.squash = 1; }
+    if (p.onGround) { p.coyote = PHYS.coyote; p.squash = 1; p.cut = false; }
     this.collidePlatforms(p, prevBottom);
 
     // conveyor tiles push the player along
     const feetTx = Math.floor((p.x + p.w / 2) / TILE);
     const feetTy = Math.floor((p.y + p.h + 1) / TILE);
     const feet = tileAt(l, feetTx, feetTy);
-    if (p.onGround && feet === T.CONV_R) p.x += 0.85;
-    if (p.onGround && feet === T.CONV_L) p.x -= 0.85;
+    if (p.onGround && feet === T.CONV_R) collideX(p, l, 0.85);
+    if (p.onGround && feet === T.CONV_L) collideX(p, l, -0.85);
 
     // springs
     if (p.onGround && feet === T.SPRING) {
       p.vy = PHYS.springBounce;
       p.onGround = false;
       p.coyote = 0;
+      p.cut = false;
       Sound.spring();
       this.dust(p.x + p.w / 2, p.y + p.h, 6);
     }
@@ -799,6 +818,7 @@ Object.assign(Game, {
     if (this.stats.lives <= 0) { this.lose(); return; }
     this.spawnPlayer();
     this.player.invuln = 1.6;
+    Input.clear();
   },
 
   dust(x, y, n) {
@@ -862,6 +882,10 @@ Object.assign(Game, {
       if (e.x === ox) e.dir *= -1;
       collideY(e, l, e.vy);
 
+      // stay near where it spawned so it never camps a gap landing zone
+      if (e.x < e.homeX - e.patrol) e.dir = 1;
+      if (e.x > e.homeX + e.patrol) e.dir = -1;
+
       // turn at the edge of a ledge so nothing walks into a pit
       const probeX = e.dir > 0 ? e.x + e.w + 2 : e.x - 2;
       const probeTy = Math.floor((e.y + e.h + 2) / TILE);
@@ -872,6 +896,7 @@ Object.assign(Game, {
         if (stomping && e.type !== 'spiky' && e.hitTimer <= 0) {
           p.y = e.y - p.h;
           p.vy = PHYS.stompBounce;
+          p.cut = false;
           Sound.stomp();
           this.puff(e.x + e.w / 2, e.y, '#fff3b0');
           this.stats.score += 50;
@@ -1668,6 +1693,7 @@ function frame(now) {
     if (_acc > DT) _acc = 0;
   } else {
     _acc = 0;
+    Input.jumpEdge = false;
   }
   Renderer.draw();
   requestAnimationFrame(frame);
