@@ -805,11 +805,11 @@ const LEVELS = [
       [176, 16, 'walker'], [190, 16, 'walker'], [200, 16, 'walker']],
     coins: coins(
       line(4, 7, 14), line(8, 11, 11), arc(25, 28, 13, 2), line(32, 38, 14),
-      line(34, 37, 8), arc(51, 54, 13, 2), line(58, 62, 14), line(60, 62, 11),
-      arc(79, 82, 13, 2), line(86, 92, 14), line(88, 91, 8), arc(107, 110, 13, 2),
+      arc(34, 37, 12, 1), arc(51, 54, 13, 2), line(58, 62, 14), line(60, 62, 11),
+      arc(79, 82, 13, 2), line(86, 92, 14), arc(88, 91, 12, 1), arc(107, 110, 13, 2),
       line(114, 118, 14), line(116, 118, 11), arc(135, 138, 13, 2), line(142, 148, 14),
       line(144, 147, 8), arc(163, 166, 13, 2), line(170, 176, 14), line(172, 174, 11),
-      line(186, 189, 8), line(192, 202, 14)
+      arc(186, 189, 12, 1), line(192, 202, 14)
     )
   },
   {
@@ -953,7 +953,8 @@ const Game = {
   },
 
   win() {
-    const stars = [true, this.stats.coins === this.stats.total, this.stats.deaths === 0];
+    const need = Math.ceil(this.stats.total * 0.8);
+    const stars = [true, this.stats.coins >= need, this.stats.deaths === 0];
     this.stats.score += 100;
     Save.data.best = Math.max(Save.data.best || 0, this.stats.score);
     Save.record(this.levelIndex, stars);
@@ -2121,7 +2122,7 @@ function boot() {
 
 /* Read-only view of the running game, used by the automated playtest harness.
    It never moves the player: input only ever comes from real pointer/keyboard events. */
-window.__bb = {
+if (new URLSearchParams(location.search).get('debug') === '1') window.__bb = {
   info() {
     const p = Game.player;
     return {
