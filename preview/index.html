@@ -506,7 +506,7 @@ const LEVELS = [
     ground: [[0, 28], [32, 60], [64, 94], [98, 128], [132, 164], [168, 200]],
     conveyors: [[42, 13, 4, 1], [104, 13, 4, -1], [152, 13, 5, 1]],
     blocks: [[8, 10, 3], [70, 9, 4], [110, 10, 3], [140, 9, 3], [180, 10, 3]],
-    enemies: [[16, 13, 'spiky'], [20, 13, 'walker'], [40, 13, 'walker'], [44, 13, 'spiky'],
+    enemies: [[16, 13, 'spiky'], [23, 13, 'walker'], [36, 13, 'walker'], [44, 13, 'spiky'],
       [76, 13, 'walker'], [84, 13, 'spiky'], [112, 13, 'walker'], [118, 13, 'spiky'],
       [142, 13, 'walker'], [154, 13, 'spiky'], [178, 13, 'walker'], [190, 13, 'spiky']],
     coins: coins(
@@ -523,9 +523,9 @@ const LEVELS = [
     blocks: [[10, 10, 3], [58, 9, 4], [86, 10, 3], [115, 9, 3], [142, 10, 4], [168, 9, 3], [200, 10, 3]],
     platforms: [[49, 12, 3, 'h', 2, 1.0], [133, 12, 3, 'h', 2, 1.1]],
     enemies: [[12, 13, 'walker'], [33, 13, 'walker'], [40, 13, 'spiky'], [60, 13, 'walker'],
-      [68, 13, 'walker'], [90, 13, 'spiky'], [94, 13, 'walker'], [118, 13, 'walker'],
+      [68, 13, 'walker'], [90, 13, 'spiky'], [98, 13, 'walker'], [115, 13, 'walker'],
       [122, 13, 'spiky'], [145, 13, 'walker'], [148, 13, 'walker'], [175, 13, 'spiky'],
-      [178, 13, 'walker'], [196, 13, 'walker'], [205, 13, 'spiky'], [212, 13, 'walker']],
+      [181, 13, 'walker'], [196, 13, 'walker'], [205, 13, 'spiky'], [212, 13, 'walker']],
     coins: coins(
       arc(4, 8, 11, 2), line(10, 12, 9), line(18, 21, 11), arc(23, 26, 10, 2),
       line(35, 39, 11), arc(49, 52, 10, 2), line(58, 61, 8), line(64, 70, 11),
@@ -541,10 +541,10 @@ const LEVELS = [
     ground: [[0, 20], [24, 44], [48, 70], [74, 96], [100, 124], [128, 152], [156, 180], [184, 210]],
     
     blocks: [[30, 10, 3], [84, 9, 4], [112, 10, 3], [140, 9, 3], [176, 10, 3]],
-    enemies: [[10, 13, 'walker'], [33, 13, 'spiky'], [56, 13, 'walker'], [60, 13, 'spiky'],
+    enemies: [[10, 13, 'walker'], [33, 13, 'spiky'], [53, 13, 'walker'], [60, 13, 'spiky'],
       [82, 13, 'walker'], [86, 13, 'walker'], [108, 13, 'spiky'], [116, 13, 'walker'],
       [136, 13, 'walker'], [141, 9, 'spiky'], [164, 13, 'walker'], [170, 13, 'walker'],
-      [188, 13, 'walker'], [192, 13, 'spiky'], [199, 13, 'boss']],
+      [177, 13, 'walker'], [192, 13, 'spiky'], [199, 13, 'boss']],
     coins: coins(
       line(6, 9, 11), line(30, 32, 9), arc(21, 25, 10, 2), line(36, 39, 11),
       arc(45, 49, 10, 2), line(54, 58, 11), line(60, 62, 10), line(64, 68, 11),
@@ -847,7 +847,7 @@ const Game = {
   camera: { x: 0, y: 0 },
   view: { x: 0, y: 0, w: 400, h: 240, scale: 1 },
   time: 0, levelTime: 0, goalFlash: 0, shake: 0,
-  stats: { coins: 0, total: 0, score: 0, lives: 3, deaths: 0, stomps: 0 },
+  stats: { coins: 0, total: 0, score: 0, lives: 5, deaths: 0, stomps: 0 },
 
   initLevel(index) {
     const def = LEVELS[index];
@@ -858,7 +858,7 @@ const Game = {
     this.levelTime = 0;
     this.goalFlash = 0;
     this.shake = 0;
-    this.stats = { coins: 0, total: lvl.coinSpawns.length, score: 0, lives: 3, deaths: 0, stomps: 0 };
+    this.stats = { coins: 0, total: lvl.coinSpawns.length, score: 0, lives: 5, deaths: 0, stomps: 0 };
     this.coins = lvl.coinSpawns.map((c, i) => ({ x: c.x, y: c.y, taken: false, phase: i * 0.55 }));
     this.enemies = lvl.enemySpawns.map(s => this.makeEnemy(s));
     this.platforms = lvl.platformSpawns.map(p => Object.assign({}, p, {
